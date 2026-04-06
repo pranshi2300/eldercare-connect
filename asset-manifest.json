@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/eldercare-connect/static/css/main.554e4c97.css",
+    "main.js": "/eldercare-connect/static/js/main.31b24154.js",
+    "static/js/453.0d4806ff.chunk.js": "/eldercare-connect/static/js/453.0d4806ff.chunk.js",
+    "index.html": "/eldercare-connect/index.html",
+    "main.554e4c97.css.map": "/eldercare-connect/static/css/main.554e4c97.css.map",
+    "main.31b24154.js.map": "/eldercare-connect/static/js/main.31b24154.js.map",
+    "453.0d4806ff.chunk.js.map": "/eldercare-connect/static/js/453.0d4806ff.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.554e4c97.css",
+    "static/js/main.31b24154.js"
+  ]
+}

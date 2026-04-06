@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pranshi Gupta — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep:   #062922;
+      --mid:    #0e5046;
+      --bright: #2ec4b6;
+      --pale:   #e8f8f6;
+      --cream:  #f7faf9;
+      --gold:   #d4a017;
+      --green:  #16a34a;
+      --text:   #0d1f1c;
+      --muted:  #5a7a76;
+      --border: rgba(46,196,182,0.18);
+      --shadow: 0 4px 24px rgba(6,41,34,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 56px rgba(6,41,34,0.12);
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* ── Header band ── */
+    .card-header {
+      background: linear-gradient(135deg, var(--deep) 0%, var(--mid) 100%);
+      padding: 40px 32px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-header::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: 50%; transform: translateX(-50%);
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(46,196,182,0.1), transparent 70%);
+      pointer-events: none;
+    }
+
+    .avatar {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 3px solid rgba(46,196,182,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 38px;
+      margin: 0 auto 18px;
+      position: relative; z-index: 1;
+    }
+    .avatar-dot {
+      position: absolute; bottom: 3px; right: 3px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--green); border: 2.5px solid #fff;
+    }
+
+    .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      color: #fff;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+      position: relative; z-index: 1;
+    }
+
+    .subtitle {
+      color: var(--bright);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-top: 6px;
+      position: relative; z-index: 1;
+    }
+
+    .reg-badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 20px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: rgba(255,255,255,0.88);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── Body ── */
+    .card-body {
+      padding: 28px 32px 32px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--pale);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .detail-row:hover {
+      box-shadow: 0 4px 18px rgba(46,196,182,0.15);
+      transform: translateY(-2px);
+    }
+
+    .detail-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: rgba(46,196,182,0.12);
+      border: 1px solid rgba(46,196,182,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .detail-text { flex: 1; }
+    .detail-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .detail-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    /* ── Project chip ── */
+    .project-section { margin-bottom: 20px; }
+    .section-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .project-card {
+      background: linear-gradient(135deg, var(--deep), var(--mid));
+      border-radius: 14px;
+      padding: 18px 20px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: -30%; right: -10%;
+      width: 160px; height: 160px; border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .project-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .project-sub {
+      font-size: 11px;
+      opacity: 0.65;
+      margin-bottom: 12px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 600;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* ── Back button ── */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 24px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      background: var(--mid);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .back-btn:hover {
+      background: var(--deep);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(14,80,70,0.3);
+    }
+
+    /* ── Footer ── */
+    .page-footer {
+      margin-top: 20px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .page-footer strong { color: var(--mid); }
+
+    @media (max-width: 520px) {
+      .card-header { padding: 32px 20px 24px; }
+      .card-body   { padding: 20px; }
+      .name        { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Header -->
+    <div class="card-header">
+      <div class="avatar">
+        👩‍🎓
+        <div class="avatar-dot"></div>
+      </div>
+      <div class="name">Pranshi Gupta</div>
+      <div class="subtitle">B.Tech Computer Engineering · VIT University</div>
+      <div class="reg-badge">Reg. No: 24BCE2268</div>
+    </div>
+
+    <!-- Body -->
+    <div class="card-body">
+
+      <!-- Detail rows -->
+      <div class="detail-row">
+        <div class="detail-icon">👩‍🎓</div>
+        <div class="detail-text">
+          <div class="detail-label">Full Name</div>
+          <div class="detail-value">Pranshi Gupta</div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-icon">🪪</div>
+        <div class="detail-text">
+          <div class="detail-label">Registration Number</div>
+          <div class="detail-value">24BCE2268</div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-icon">🏛️</div>
+        <div class="detail-text">
+          <div class="detail-label">Institution</div>
+          <div class="detail-value">VIT University</div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-icon">📚</div>
+        <div class="detail-text">
+          <div class="detail-label">Programme</div>
+          <div class="detail-value">B.Tech Computer Engineering</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Project -->
+      <div class="project-section">
+        <div class="section-title">Project</div>
+        <div class="project-card">
+          <div class="project-title">ElderCare Connect</div>
+          <div class="project-sub">Real-time health monitoring system for elderly individuals</div>
+          <div class="chip-row">
+            <span class="chip">React JS</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="page-footer">
+    ElderCare Connect · <strong>Pranshi Gupta</strong> · 24BCE2268
+  </div>
+
+</body>
+</html>
